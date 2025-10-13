@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Gov</title>
+    <style>
+        /* ===== Fullscreen Container ===== */
+.contentbox {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* =========================
+   INVOLVED SECTION
+========================= */
+.involved {
+    cursor: pointer;
+    margin-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;        /* Center horizontally */
+    justify-content: center;    /* Center vertically */
+    text-align: center;
+    gap: 40px;
+}
+
+/* ---- Top Section ---- */
+.involved .top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.involved .top h2 {
+    font-size: 1.8rem;
+    color: #0a4275;
+    font-weight: 700;
+}
+
+.involved .top p {
+    font-size: 1rem;
+    color: #555;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* ---- Bottom Section ---- */
+.involved .bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+.involved .bottom .bottombox {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px;
+    width: 180px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.involved .bottom .bottombox:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.involved .bottom img {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.involved .bottom img:hover {
+    transform: scale(1.08);
+}
+
+.involved .bottom p {
+    font-size: 0.95rem;
+    color: #0a4275;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+    .involved {
+        gap: 30px;
+        padding: 0 20px;
+    }
+
+    .involved .top h2 {
+        font-size: 1.5rem;
+    }
+
+    .involved .top p {
+        font-size: 0.95rem;
+    }
+
+    .involved .bottom {
+        gap: 25px;
+    }
+
+    .involved .bottom .bottombox {
+        width: 150px;
+        padding: 15px;
+    }
+
+    .involved .bottom img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Hide radio inputs */
+.contentbox input[type="radio"] {
+  display: none;
+}
+
+/* ===== Slides Wrapper ===== */
+.slides {
+  display: flex;
+  width: 500%;
+  height: 100%;
+  transition: transform 1s ease;
+  animation: autoScroll 25s infinite;
+}
+
+/* Each image fills the screen */
+.slides img {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+}
+
+/* ===== Auto-scroll animation ===== */
+@keyframes autoScroll {
+  0%, 16% { transform: translateX(0); }
+  20%, 36% { transform: translateX(-100vw); }
+  40%, 56% { transform: translateX(-200vw); }
+  60%, 76% { transform: translateX(-300vw); }
+  80%, 96% { transform: translateX(-400vw); }
+  100% { transform: translateX(0); }
+}
+
+/* ===== Manual navigation via radio ===== */
+#s1:checked ~ .slides { transform: translateX(0); }
+#s2:checked ~ .slides { transform: translateX(-100vw); }
+#s3:checked ~ .slides { transform: translateX(-200vw); }
+#s4:checked ~ .slides { transform: translateX(-300vw); }
+#s5:checked ~ .slides { transform: translateX(-400vw); }
+
+/* ===== Arrows ===== */
+.nav-arrows label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 3rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  width: 60px;
+  height: 60px;
+  text-align: center;
+  line-height: 60px;
+  border-radius: 50%;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s;
+  z-index: 10;
+}
+
+.nav-arrows label:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.nav-arrows .left { left: 20px; }
+.nav-arrows .right { right: 20px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .nav-arrows label {
+    font-size: 2rem;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+  }
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="header"> <!-- header stary -->
+        <div class="nav1">
+            <div class="left_for_logo">
+                <img src="" alt="">
+                <p></p>
+            </div>
+            <div class="right_for_menu">
+                <p class="content">skip to main content</p>
+                <div class="language">
+                    <details class="lang-dropdown">
+                        <summary class="lang-summary" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="flag">🇺🇸</span>
+                            <span class="label">English</span>
+                            <span class="chev" aria-hidden="true">▾</span>
+                        </summary>
+
+                        <ul class="lang-list" role="listbox" aria-label="Choose language">
+                            <li><a class="lang-item" href="?lang=en" data-lang="en"><span class="flag">🇺🇸</span> <span
+                                        class="name">English</span></a></li>
+                            <li><a class="lang-item" href="?lang=es" data-lang="es"><span class="flag">🇪🇸</span> <span
+                                        class="name">Español</span></a></li>
+                            <li><a class="lang-item" href="?lang=fr" data-lang="fr"><span class="flag">🇫🇷</span> <span
+                                        class="name">Français</span></a></li>
+                            <li><a class="lang-item" href="?lang=hi" data-lang="hi"><span class="flag">🇮🇳</span> <span
+                                        class="name">हिन्दी</span></a></li>
+                            <li><a class="lang-item" href="?lang=ar" data-lang="ar"><span class="flag">🇸🇦</span> <span
+                                        class="name">العربية</span></a></li>
+                        </ul>
+                    </details>
+                </div>
+
+
+                <div class="icons"></div>
+            </div>
+        </div>
+
+        <div class="nav2">
+            <div class="bharatlogo">
+                <img src="https://dummyimage.com/60x60/fff/000.png&text=IND" alt="Bharat Logo 1">
+                <img src="https://dummyimage.com/60x60/fff/000.png&text=GOV" alt="Bharat Logo 2">
+            </div>
+
+            <!-- Responsive burger -->
+            <input type="checkbox" id="menu-checkbox">
+            <label for="menu-checkbox" class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <div class="bharatlinks">
+                <p><a href="#">Home</a></p>
+                <p><a href="#">About Us</a></p>
+                <p><a href="#">Services</a></p>
+                <p><a href="#">Departments</a></p>
+                <p><a href="#">Policies</a></p>
+                <p><a href="#">Contact Us</a></p>
+                <p><a href="#">Help</a></p>
+                <p><a href="#">Feedback</a></p>
+                <p><a href="#">Site Map</a></p>
+            </div>
+        </div>
+
+
+    </div> <!-- header stary -->
+
+
+    <div class="main-content">
+        <div class="forImageScroll"></div>
+        <div class="reach">
+            <div class="linksforreach">
+                <p><a href=""></a></p>
+                <p><a href=""></a></p>
+                <p><a href=""></a></p>
+                <p><a href=""></a></p>
+                <p><a href=""></a></p>
+                <p><a href=""></a></p>
+                <p><a href=""></a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="contentbox">
+  <input type="radio" name="slide" id="s1" checked>
+  <input type="radio" name="slide" id="s2">
+  <input type="radio" name="slide" id="s3">
+  <input type="radio" name="slide" id="s4">
+  <input type="radio" name="slide" id="s5">
+
+  <div class="slides">
+    <img src="https://dummyimage.com/1920x1080/0073e6/ffffff&text=Image+1" alt="">
+    <img src="https://dummyimage.com/1920x1080/009688/ffffff&text=Image+2" alt="">
+    <img src="https://dummyimage.com/1920x1080/ff5722/ffffff&text=Image+3" alt="">
+    <img src="https://dummyimage.com/1920x1080/673ab7/ffffff&text=Image+4" alt="">
+    <img src="https://dummyimage.com/1920x1080/4caf50/ffffff&text=Image+5" alt="">
+  </div>
+
+  <!-- Arrow navigation -->
+  <div class="nav-arrows">
+    <label for="s5" class="left">‹</label>
+    <label for="s2" class="right">›</label>
+  </div>
+</div>
+
+
+<div class="involved">
+  <div class="top">
+    <h2>Get Involved</h2>
+    <p>Participate in initiatives, contribute ideas, and engage with your community to help build a better future.</p>
+  </div>
+
+  <div class="bottom">
+    <div class="bottombox">
+      <img src="https://via.placeholder.com/100" alt="Idea">
+      <p>Share Your Ideas</p>
+    </div>
+
+    <div class="bottombox">
+      <img src="https://via.placeholder.com/100" alt="Campaign">
+      <p>Join a Campaign</p>
+    </div>
+
+    <div class="bottombox">
+      <img src="https://via.placeholder.com/100" alt="Feedback">
+      <p>Give Feedback</p>
+    </div>
+
+    <div class="bottombox">
+      <img src="https://via.placeholder.com/100" alt="Volunteer">
+      <p>Become a Volunteer</p>
+    </div>
+  </div>
+</div>
+
+
+</body>
+
+</html>
